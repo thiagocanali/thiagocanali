@@ -59,6 +59,18 @@ try {
     assert.equal(meta(html, "twitter:card"), "summary_large_image");
     console.log(`Public metadata and security headers passed: ${path}`);
   }
+  // These three repository-backed detail pages must work without a database.
+  const projectIndex = await (await fetch(`${base}/projects`)).text();
+  for (const [slug, name] of [["me-aprovae", "Me Aprovaê"], ["taskdesk", "taskDesk"], ["acolhemente", "AcolheMente"]]) {
+    assert.ok(projectIndex.includes(`href="/projects/${slug}"`), `Missing curated project ${slug} in listing`);
+    const response = await fetch(`${base}/projects/${slug}`);
+    assert.equal(response.status, 200, `Curated project ${slug} must work without a database`);
+    const html = await response.text();
+    assert.ok(html.includes(name), `Missing curated project title ${name}`);
+    assert.ok(html.includes(`https://github.com/thiagocanali/`), "Missing public repository link");
+    assert.equal(meta(html, "robots"), "index, follow");
+  }
+  console.log("Curated projects and detail pages passed without database configuration.");
   for (const path of ["/projects/missing", "/lab/missing", "/journal/missing", "/missing"]) {
     const response = await fetch(base + path);
     assert.equal(response.status, 404, `${path}: streaming must preserve the missing detail status`);

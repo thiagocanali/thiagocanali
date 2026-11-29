@@ -1,5 +1,6 @@
 import { pageMetadata, site } from "@/lib/site";
 import Link from "next/link";
+import { CuratedProjectCards } from "@/components/content/curated-project-cards";
 import { ArrowUpRight, Code2, FlaskConical, Terminal } from "lucide-react";
 
 export const metadata = {
@@ -27,27 +28,6 @@ const areas = [
     description: "Notas técnicas, aprendizados e registros de engenharia.",
   },
 ];
-
-const featuredProjects = [
-  {
-    title: "Me Aprovaê",
-    description: "Plataforma de estudos para concursos públicos; núcleo de estudos em validação.",
-    stack: "Nuxt · Vue · TypeScript · PostgreSQL",
-    href: "https://github.com/thiagocanali/MeAprovae",
-  },
-  {
-    title: "taskDesk",
-    description: "Organização de tarefas; ativação hospedada e integrações ainda pendentes.",
-    stack: "Vue · TypeScript · Node.js · Prisma",
-    href: "https://github.com/thiagocanali/taskDesk",
-  },
-  {
-    title: "AcolheMente",
-    description: "Projeto para presença profissional em Psicologia; administração em preparação.",
-    stack: "Vue · TypeScript · Vite",
-    href: "https://github.com/thiagocanali/AcolheMente",
-  },
-] as const;
 
 export default function HomePage() {
   return (
@@ -118,19 +98,7 @@ export default function HomePage() {
               Ver área de projetos <ArrowUpRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
-          <ul className="mt-8 grid gap-4 md:grid-cols-3">
-            {featuredProjects.map((project) => (
-              <li key={project.href} className="flex flex-col rounded-lg border border-border bg-surface p-6">
-                <h3 className="text-xl font-medium">{project.title}</h3>
-                <p className="mt-3 flex-1 text-sm leading-6 text-text-muted">{project.description}</p>
-                <p className="mt-5 font-mono text-xs leading-5 text-text-muted">{project.stack}</p>
-                <a href={project.href} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
-                  Ver repositório <ArrowUpRight aria-hidden="true" className="size-4" />
-                  <span className="sr-only">de {project.title} (abre em nova aba)</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <CuratedProjectCards />
         </section>
       </div>
     </main>
