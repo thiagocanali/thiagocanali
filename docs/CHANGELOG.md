@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-29 — Projetos navegáveis sem banco editorial
+
+- Home e /projects usam uma única seleção factual de três repositórios públicos existentes.
+- /projects exibe cartões navegáveis e páginas de detalhes próprias mesmo quando o banco editorial está sem configuração.
+- Conteúdo publicado no banco continua prioritário; a seleção estática evita duplicações por slug.
+- Indisponibilidade do provedor permanece explícita; nenhum dado TEST ONLY ou projeto fictício é publicado.
+- Testes de dados, URLs seguras, listagem/detalhes via HTTP e 404s incluídos; sem novas dependências.
+
+
 ## 2026-11-15 — Início da migração Neon
 
 - Projeto Neon dedicado criado em São Paulo; documentação do inventário e critérios de migração em `docs/NEON_MIGRATION.md`.

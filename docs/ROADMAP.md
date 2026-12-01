@@ -94,3 +94,13 @@ Próxima revisão: avaliar os destaques fixados do perfil e padronizar descriç�
 | P2 | Curadoria factual dos projetos e artigos | Pendente | Confirmação de conteúdo | Evitar conteúdo fictício publicado |
 
 **Próximo ciclo:** confirmar CI do HEAD, implementar reader server-only e role de runtime em ambiente isolado; sem modificar configuração de produção.
+
+## Catálogo público — incremento 2026-11-29
+
+- [x] Repositórios públicos selecionados (Me Aprovaê, taskDesk, AcolheMente) agora possuem fonte estática compartilhada.
+- [x] Projetos selecionados aparecem em `/projects` sem depender de configuração do banco.
+- [x] Rotas `/projects/[slug]` desses três projetos apresentam informações verificáveis e link para o repositório, priorizando conteúdo editorial publicado quando existir.
+- [x] Não duplicar cartões quando um slug já estiver publicado; preservar estados de falha do provedor.
+- [ ] Validar execução completa do CI e o Preview desta PR antes de considerar o incremento validado.
+- [ ] Prosseguir com driver Neon server-only, credenciais runtime de privilégio mínimo, testes de integração e migração sem afetar produção.
+- [ ] Revisar curadoria e enriquecer projetos com fatos conferidos, screenshots autorizadas e descrições detalhadas.
