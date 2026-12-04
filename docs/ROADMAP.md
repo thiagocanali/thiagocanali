@@ -104,3 +104,12 @@ Próxima revisão: avaliar os destaques fixados do perfil e padronizar descriç�
 - [ ] Validar execução completa do CI e o Preview desta PR antes de considerar o incremento validado.
 - [ ] Prosseguir com driver Neon server-only, credenciais runtime de privilégio mínimo, testes de integração e migração sem afetar produção.
 - [ ] Revisar curadoria e enriquecer projetos com fatos conferidos, screenshots autorizadas e descrições detalhadas.
+
+## Curadoria profissional — 2026-12-04
+
+- [x] Proposta documental de perfil com especialidade explícita, contexto profissional e links para código/testes existentes.
+- [x] Separação entre implementação integrada, PR, demonstração e recursos futuros.
+- [ ] Revisar e integrar a PR documental antes de considerar o novo README publicado na main.
+- [ ] Concluir demonstração autenticada verificável dos projetos destacados e ampliar estudos de caso com resultados observados.
+
+Esta curadoria não altera o catálogo da aplicação, não publica conteúdo no banco e não conclui as fases de homologação.
