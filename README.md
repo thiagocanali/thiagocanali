@@ -3,33 +3,47 @@
 </p>
 
 <p align="center">
-  <strong>Desenvolvimento de software · Jogos · Infraestrutura</strong><br />
-  <sub>Software development · Games · Infrastructure</sub>
+  <strong>Desenvolvimento Full Stack · Vue · TypeScript · Node.js · PostgreSQL</strong><br />
+  <sub>Full-stack development · Web applications · Monitoring experience</sub>
 </p>
 
 <p align="center">
   <a href="https://linkedin.com/in/thiagocanali"><strong>LINKEDIN ↗</strong></a>
   &nbsp; / &nbsp;
-  <a href="https://jogoperegrino.vercel.app"><strong>JOGAR PEREGRINO · PLAY ↗</strong></a>
+  <a href="https://thiagocanali.vercel.app"><strong>PORTFÓLIO · PORTFOLIO ↗</strong></a>
   &nbsp; / &nbsp;
   <a href="mailto:thiagocanali@hotmail.com">CONTATO · CONTACT</a>
 </p>
 
 ## Sobre · About
 
-**Sou Thiago Canali.** Construo aplicações web, jogos e produtos digitais, combinando desenvolvimento de software, experiência em infraestrutura e IA como apoio ao desenvolvimento. Transformo ideias em experiências utilizáveis, com atenção à arquitetura, qualidade e experiência do usuário.
+**Sou Thiago Canali, formado em Análise e Desenvolvimento de Sistemas.** Tenho experiência profissional em desenvolvimento web com Angular/Node.js e mobile com Flutter, além da atuação atual em NOC 24x7. Nos projetos próprios, meu foco é Vue, TypeScript, Node.js e PostgreSQL, com atenção a autorização, integridade dos dados, testes e experiência do usuário. Uso IA como apoio ao desenvolvimento, depuração e documentação.
 
-**I'm Thiago Canali.** I build web applications, games and digital products, combining software development, infrastructure experience and AI-assisted development. I turn ideas into usable experiences, with attention to architecture, quality and user experience.
+**I'm Thiago Canali, a Systems Analysis and Development graduate.** My professional background includes Angular/Node.js web development, Flutter mobile applications and current work in a 24/7 NOC. My personal projects focus on Vue, TypeScript, Node.js and PostgreSQL, with authorization, data integrity, testing and usability in mind. I use AI to support development, debugging and documentation.
 
-## Projeto principal · Featured project
+## Código para explorar · Explore the code
+
+| Projeto · Project | Evidência técnica · Technical evidence | Estado · Status |
+| :--- | :--- | :--- |
+| **[taskDesk](https://github.com/thiagocanali/taskDesk)** | [Transações e histórico](https://github.com/thiagocanali/taskDesk/blob/main/apps/api/src/tasks/prisma-task.repository.ts), [isolamento e concorrência](https://github.com/thiagocanali/taskDesk/blob/main/apps/api/src/tasks/prisma-task.repository.integration.test.ts). / Transactions, history and isolation tests. | Código integrado; ativação hospedada pendente. / Hosted activation pending. |
+| **[Me Aprovaê](https://github.com/thiagocanali/MeAprovae)** | [Tentativas com idempotência](https://github.com/thiagocanali/MeAprovae/blob/main/server/api/study/attempts.post.ts) e [controle editorial](https://github.com/thiagocanali/MeAprovae/blob/main/server/utils/admin.ts). / Idempotent attempts and editorial access. | Núcleo em validação; conteúdo em revisão. / Core under validation. |
+| **[MonsYs](https://github.com/thiagocanali/MonsYs)** | [Autorização por organização](https://github.com/thiagocanali/MonsYs/blob/main/src/server/tenant-auth.ts). / Organization-scoped authorization. | Em desenvolvimento; homologação hospedada pendente. / In development. |
+| **[AcolheMente](https://github.com/thiagocanali/AcolheMente)** | [Testes de teclado e acessibilidade](https://github.com/thiagocanali/AcolheMente/blob/main/e2e/navigation.spec.ts). / Keyboard navigation and accessibility tests. | Site institucional; administração em preparação. / Institutional site. |
+| **[Pagino](https://github.com/thiagocanali/pagino)** | [Contexto transacional multiempresa](https://github.com/thiagocanali/pagino/blob/main/server/db/tenant.ts). / Transaction-scoped tenant context. | Fundação técnica; SaaS ainda em construção. / Technical foundation. |
+
+**Código, revisão e operação são estados diferentes.** Os READMEs e as PRs registram os limites de cada entrega. Não apresento CI verde como prova de homologação ou de produto concluído.
+
+*Code, review and operation are separate stages. READMEs and pull requests document each delivery's limits; passing CI does not establish production readiness.*
+
+## Projeto autoral em destaque · Featured game
 
 ### Peregrino
 **Uma jornada de exploração e descobertas.**  
 *A journey of exploration and discovery.*
 
-Aventura narrativa 2D com exploração, personagens, diálogos, missões e reflexões inspiradas em relatos bíblicos. No primeiro capítulo, **A Busca**, Elias chega à Vila da Figueira e encontra histórias que se conectam.
+Aventura inspirada em narrativas bíblicas, com exploração e progressão. A página pública apresenta as opções de jogar no navegador e baixar para Windows. O jogo continua em desenvolvimento; a apresentação pública pode evoluir independentemente deste perfil.
 
-*A 2D narrative adventure with exploration, characters, dialogue, quests and reflections inspired by biblical accounts. In the first chapter, **A Busca**, Elias arrives in Vila da Figueira and discovers interconnected stories.*
+*An adventure inspired by biblical narratives, with exploration and progression. The public page offers browser play and a Windows download. The game is still in development.*
 
 | Tecnologia · Technology | Sistemas · Systems | Estado · Status |
 | :--- | :--- | :--- |
@@ -39,7 +53,7 @@ Aventura narrativa 2D com exploração, personagens, diálogos, missões e refle
 
 <sub>Código-fonte privado nesta fase. · Source code is private at this stage.</sub>
 
-## Outros projetos · More projects
+## Visão dos produtos · Product overview
 
 | Projeto · Project | Proposta · Purpose | Tecnologias · Technologies |
 | :--- | :--- | :--- |
@@ -69,12 +83,17 @@ Aventura narrativa 2D com exploração, personagens, diálogos, missões e refle
 
 ---
 
+<details>
+<summary>Ideia futura · Future idea — THIAGO AI</summary>
+
 <div align="center">
   <h2>THIAGO AI</h2>
   <p><code>COMING SOON</code></p>
   <p><sub>Uma próxima página desta jornada.<br />The next page of this journey.</sub></p>
   <p><sub>Apresentação visual de uma ideia futura. Nenhuma funcionalidade disponível.<br />Visual presentation of a future idea. No functionality available.</sub></p>
 </div>
+
+</details>
 
 ---
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-04 — Curadoria profissional baseada em evidências
+
+- Perfil prioriza desenvolvimento Full Stack e contextualiza a experiência anterior em web/mobile e a atuação em NOC.
+- Adicionadas referências diretas a implementação e testes de cinco projetos públicos, com estados e limites separados.
+- Apresentação de Peregrino atualizada sem fixar o perfil à narrativa de uma versão anterior; código privado preservado.
+- Ideia futura THIAGO AI permanece identificada e recolhível; documentação técnica existente preservada.
+- Nenhum código da aplicação, banco, autenticação ou configuração de produção foi alterado.
+
+
 ## 2026-11-29 — Projetos navegáveis sem banco editorial
 
 - Home e /projects usam uma única seleção factual de três repositórios públicos existentes.
