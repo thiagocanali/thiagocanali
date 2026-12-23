@@ -122,3 +122,10 @@ Mudanças significativas do projeto, em ordem cronológica reversa.
 - Criada documentação de produto, arquitetura observada/proposta, direção visual, roadmap, dados, segurança, deploy e backlog.
 - Criados AGENTS.md, template .env.example e prompts para fases futuras; os prompts não foram executados.
 - README reorganizado como introdução ao projeto e preservados links e tecnologias do perfil anterior com aviso de que precisam de confirmação atual.
+
+## 2026-12-23 — Estado documental Supabase/Neon e validação da PR #24
+
+- Reconciliado o estado histórico com a implementação atual: o leitor da aplicação continua usando Supabase Data API; Neon possui schema hospedado isolado, mas sem role de runtime com LOGIN nem driver integrado ao Next.js.
+- Diferenciados os testes PostgreSQL 17/Supabase e PostgreSQL 18/Neon, ambos descartáveis no CI; nenhum deles representa conexão de integração hospedada.
+- Roadmap atualizado para manter migração, autenticação e Control Center como pendentes.
+- CI Quality da PR #24 concluído com sucesso e deployment Vercel do HEAD confirmado READY; sem inspeção visual concluída, merge ou promoção de produção.
