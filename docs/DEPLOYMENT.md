@@ -102,3 +102,13 @@ A API da Vercel confirmou o projeto `prj_MjjPoUY3ukIzTRxAfleyZHdPca9S` (`thiagoc
 6. Considerar controle por branch/ambiente somente após confirmar suporte e comportamento na configuração efetiva de Git Deployment; não alterar Production Branch, proteção SSO, domínios ou regras de segurança nesta revisão.
 
 **Observação:** `get_project` expõe projeto, Node 22 e proteção SSO, mas não confirma os valores internos de Git Deployment ou Ignored Build Step. Assim, nenhuma configuração de preview foi alterada ou declarada ativa. Os registros observados demonstram disparos por commit; a redução efetiva do consumo dependerá da frequência de pushes e, eventualmente, de configuração validada no painel.
+
+## Estado de integração e Preview — 2026-12-23
+
+A PR #24 feat/portfolio-professional-positioning tem CI Quality concluído com sucesso no commit de04f618ca683ca7793c6a5f725a326e9b494b9c (run 51362343889): npm ci, audit de dependências de produção (nível high), lint, typecheck, testes unitários, build, smoke HTTP, teste PostgreSQL/Supabase e schema Neon em PostgreSQL 18 descartável.
+
+A API Vercel confirmou deployment do mesmo SHA em estado READY. Isso confirma que o artefato foi construído e implantado como Preview; não comprova que o navegador foi inspecionado, que o domínio de produção foi alterado ou que Neon está ligado à aplicação. A inspeção visual externa do Preview não foi concluída nesta sessão.
+
+O leitor editorial ativo ainda requer SUPABASE_URL e SUPABASE_PUBLISHABLE_KEY. A migração Neon está incompleta e não há credencial runtime Neon configurada. Não adicionar variáveis fictícias nem fazer cutover como parte de uma revisão documental.
+
+Sem merge, promoção de produção, alteração de domínio, banco, segredo ou configuração externa nesta etapa.
