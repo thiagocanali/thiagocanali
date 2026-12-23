@@ -113,3 +113,22 @@ Próxima revisão: avaliar os destaques fixados do perfil e padronizar descriç�
 - [ ] Concluir demonstração autenticada verificável dos projetos destacados e ampliar estudos de caso com resultados observados.
 
 Esta curadoria não altera o catálogo da aplicação, não publica conteúdo no banco e não conclui as fases de homologação.
+
+## Atualização de estado — 2026-12-23
+
+Esta atualização prevalece sobre linhas de status anteriores quando houver divergência:
+
+- Fase 3 — conteúdo público: a apresentação profissional e a curadoria estática foram ampliadas na PR #24; conteúdo editorial persistido, revisão factual aprofundada e mídia autorizada continuam pendentes.
+- Fase 4 — persistência: schema Neon isolado hospedado e migrations versionadas existem, mas a aplicação continua usando Supabase Data API. Não marcar migração como concluída.
+- Fase 5 — autenticação/Control Center: permanece planejada; não há login editorial nem painel administrativo operacional.
+- Fase 6 — qualidade: Quality CI da PR #24 passou integralmente no run 51362343889; deployment Vercel do HEAD está READY. Isso não substitui revisão visual/funcional no navegador nem prova integração Neon hospedada.
+
+### Próximas tarefas técnicas
+
+1. Implementar leitor Neon server-only com consultas parametrizadas, timeout, validação de retorno e contrato ContentResult preservado.
+2. Provisionar login de runtime com privilégio mínimo fora do Git; a role hospedada atual é NOLOGIN.
+3. Adicionar testes de integração reais no Preview, sem inserir fixtures no banco de produção.
+4. Manter Supabase até paridade comprovada, rollback documentado e aceite explícito para cutover.
+5. Só então remover dependência e configuração Supabase, se nenhuma outra referência exigir sua permanência.
+
+Nenhuma dessas tarefas foi executada nesta atualização documental.
