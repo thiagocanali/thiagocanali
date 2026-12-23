@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 
 export const site = {
   name: "Thiago Canali",
-  title: "Thiago Canali — Personal Digital Hub",
-  description: "Hub digital pessoal para projetos, experimentos técnicos, publicações e contato.",
+  title: "Thiago Canali — Desenvolvedor Full Stack",
+  description: "Portfólio profissional de Thiago Canali: desenvolvimento Full Stack, aplicações web e mobile, projetos e engenharia de software.",
   // Verified production domain; never derive canonical URLs from request headers.
   url: "https://thiagocanali.vercel.app",
   publicPaths: ["/", "/projects", "/lab", "/journal", "/about", "/contact"],
