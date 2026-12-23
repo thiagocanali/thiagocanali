@@ -62,3 +62,17 @@ Uma tentativa de `SET LOCAL ROLE hub_editorial_reader` pela conexão gerenciada 
 ## Correção de segurança de URLs — 2026-11-15
 
 A auditoria encontrou uma falha no regex anterior de URLs: `https://example.com@evil.example/path` podia satisfazer a constraint antiga, apesar de representar URL com credencial embutida. A migration incremental `neon/migrations/0002_strict_editorial_urls.sql` substitui as duas constraints; o schema inicial também foi atualizado para novas instalações. A migration incremental foi aplicada **somente no banco Neon isolado**, e a definição de ambas as constraints foi confirmada no catálogo PostgreSQL. Teste de regressão incluído no CI, aguardando resultado do HEAD. Nenhum dado de produção ou Supabase foi alterado.
+
+## Revalidação de estado — 2026-12-23
+
+A inspeção do HEAD de04f618ca683ca7793c6a5f725a326e9b494b9c confirma que a migração permanece parcial:
+
+- A aplicação continua importando createPublicContentClient de src/lib/supabase/public.ts; consultas editoriais usam Supabase Data API.
+- package.json não declara driver PostgreSQL para conexão direta ao Neon.
+- neon/migrations/0001_editorial.sql e 0002_strict_editorial_urls.sql são versionadas; a role grant script concede leitura somente na view publicada.
+- O histórico de provisionamento registra a role hospedada hub_editorial_reader como NOLOGIN. Portanto, não há login de runtime pronto.
+- scripts/test-neon-schema.sh sobe PostgreSQL 18 efêmero via Docker, aplica as migrations e testa a role simulada. O passo CI Validate Neon editorial schema valida somente esse banco descartável.
+- scripts/test-content-db.sh / npm run test:db continuam validando o schema Supabase em PostgreSQL 17 efêmero.
+- .env.example contém somente SUPABASE_URL e SUPABASE_PUBLISHABLE_KEY, coerente com o leitor ainda ativo.
+
+Não confundir: deployment Vercel READY e CI verde comprovam build/testes isolados, não conexão hospedada ao Neon, conteúdo real, autenticação ou administração. Próximos gates continuam: provisionar credencial runtime segura fora do Git, implementar leitor Neon server-only, executar testes de integração em Preview e documentar rollback antes de qualquer cutover. Até lá, preservar Supabase.
