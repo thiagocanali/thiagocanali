@@ -76,3 +76,12 @@ A inspeção do HEAD de04f618ca683ca7793c6a5f725a326e9b494b9c confirma que a mig
 - .env.example contém somente SUPABASE_URL e SUPABASE_PUBLISHABLE_KEY, coerente com o leitor ainda ativo.
 
 Não confundir: deployment Vercel READY e CI verde comprovam build/testes isolados, não conexão hospedada ao Neon, conteúdo real, autenticação ou administração. Próximos gates continuam: provisionar credencial runtime segura fora do Git, implementar leitor Neon server-only, executar testes de integração em Preview e documentar rollback antes de qualquer cutover. Até lá, preservar Supabase.
+
+
+## Estado operacional revalidado — 2026-12-27
+
+A consulta read-only à API Neon confirmou que o projeto `thiagocanali-hub` (`shiny-term-36917717`) permanece existente na região `aws-sa-east-1`, mas sua branch default `main` (`br-lucky-bonus-b62s7zd7`) está com estado `archived` desde 2026-12-03. A inspeção de catálogo ainda identifica o banco `thiagocanali_hub`, a tabela `content_entries` e a view `published_content`; isso não demonstra que exista compute ativo ou conexão de aplicação disponível.
+
+A role `hub_editorial_reader` continua registrada com método de autenticação `no_login`. Portanto, o Neon hospedado não está pronto para servir como backend de runtime nem como ambiente de integração ativo. Não provisionar senha, reativar branch/compute ou alterar configuração hospedada sem validação humana explícita.
+
+A aplicação publicada continua usando Supabase Data API. O estado `READY` do deployment Vercel e o CI verde da main não validam conexão ao Neon. Próximos gates: decidir se o projeto Neon deve ser reativado ou substituído por ambiente de homologação; obter autorização para qualquer alteração de infraestrutura; provisionar role de runtime com privilégio mínimo e segredo fora do Git; implementar e validar o leitor em Preview; manter Supabase até paridade e rollback comprovados.
