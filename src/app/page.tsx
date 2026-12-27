@@ -13,7 +13,7 @@ const areas = [
     href: "/projects",
     icon: Code2,
     title: "Projetos",
-    description: "Produtos, aplicações e trabalhos técnicos selecionados.",
+    description: "Produtos web e soluções técnicas com código, decisões e estágio documentados.",
   },
   {
     href: "/lab",
@@ -33,17 +33,19 @@ export default function HomePage() {
   return (
     <main id="main-content" tabIndex={-1}>
       <div className="mx-auto flex w-full max-w-6xl flex-col px-6 py-8 sm:px-8 lg:px-10">
-        <section className="flex flex-col justify-center py-20 lg:py-28">
+        <section className="flex flex-col justify-center py-16 lg:py-24">
           <div className="max-w-4xl">
             <p className="mb-5 font-mono text-sm text-accent">
-              {"// personal digital hub"}
+              {"// thiago canali · full stack developer"}
             </p>
             <h1 className="max-w-4xl text-5xl font-semibold tracking-[-0.04em] text-text sm:text-6xl lg:text-7xl">
-              Engenharia, projetos e ideias em construção.
+              Desenvolvimento Full Stack com atenção ao que acontece por trás da interface.
             </h1>
             <p className="mt-7 max-w-2xl text-base leading-8 text-text-muted sm:text-lg">
-              Um espaço para reunir projetos, explorar ideias e compartilhar
-              conhecimento técnico. Conheça as áreas do hub ou entre em contato.
+              Sou Thiago Canali, formado em Análise e Desenvolvimento de Sistemas.
+              Minha experiência reúne desenvolvimento web e mobile e operações de TI.
+              Hoje, meus projetos se concentram em Vue, TypeScript, Node.js e PostgreSQL,
+              com foco em autorização, integridade dos dados, testes e experiência do usuário.
             </p>
 
             <div className="mt-10 flex flex-wrap gap-3">
@@ -51,19 +53,29 @@ export default function HomePage() {
                 href="/projects"
                 className="inline-flex items-center gap-2 rounded-md border border-accent bg-accent px-5 py-3 text-sm font-semibold text-background transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               >
-                Explorar projetos
+                Ver projetos e código
                 <ArrowUpRight aria-hidden="true" className="size-4" />
               </Link>
               <Link
                 href="/about"
                 className="inline-flex items-center rounded-md border border-border px-5 py-3 text-sm font-medium text-text transition-colors hover:border-accent/60 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               >
-                Sobre
+                Minha trajetória
               </Link>
             </div>
           </div>
 
-          <div className="mt-20 grid gap-4 border-t border-border/70 pt-8 md:grid-cols-3">
+          <div className="mt-16 flex flex-wrap gap-x-6 gap-y-3 border-y border-border/70 py-5 font-mono text-xs text-text-muted sm:text-sm">
+            <span>Vue</span>
+            <span>TypeScript</span>
+            <span>Node.js</span>
+            <span>PostgreSQL</span>
+            <span>Angular</span>
+            <span>Flutter</span>
+            <span>NOC · Observabilidade</span>
+          </div>
+
+          <div className="mt-12 grid gap-4 border-t border-border/70 pt-8 md:grid-cols-3">
             {areas.map(({ href, icon: Icon, title, description }) => (
               <Link
                 key={href}
@@ -75,7 +87,7 @@ export default function HomePage() {
                 <p className="mt-2 text-sm leading-6 text-text-muted">
                   {description}
                 </p>
-                <span className="mt-6 inline-block font-mono text-xs text-text-muted transition-colors group-hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                <span className="mt-6 inline-block font-mono text-xs text-text-muted transition-colors group-hover:text-accent">
                   /{href.replace("/", "")}
                 </span>
               </Link>
@@ -87,15 +99,15 @@ export default function HomePage() {
             <div>
               <p className="font-mono text-sm text-accent">/selected-work</p>
               <h2 id="featured-projects-heading" className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-                Projetos em construção
+                Projetos e evidências técnicas
               </h2>
               <p className="mt-3 max-w-2xl leading-7 text-text-muted">
-                Uma seleção de repositórios públicos. O estágio de cada trabalho é indicado
-                para não confundir desenvolvimento ativo com produto concluído.
+                Uma seleção de repositórios públicos. Cada projeto indica seu estágio atual;
+                código integrado, homologação e operação são coisas diferentes.
               </p>
             </div>
             <Link href="/projects" className="inline-flex min-h-11 items-center gap-2 text-sm text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
-              Ver área de projetos <ArrowUpRight aria-hidden="true" className="size-4" />
+              Todos os projetos <ArrowUpRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
           <CuratedProjectCards />

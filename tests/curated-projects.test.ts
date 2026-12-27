@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { curatedProjects, getCuratedProject } from "../src/lib/content/curated-projects";
 
 test("curated portfolio exposes unique, safe, public repository links", () => {
-  assert.ok(curatedProjects.length >= 3);
+  assert.equal(curatedProjects.length, 5);
   assert.equal(new Set(curatedProjects.map((project) => project.slug)).size, curatedProjects.length);
   for (const project of curatedProjects) {
     assert.match(project.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -19,6 +19,15 @@ test("curated portfolio exposes unique, safe, public repository links", () => {
     assert.ok(url.pathname.startsWith("/thiagocanali/"));
     assert.equal(getCuratedProject(project.slug), project);
   }
+});
+
+test("selected projects cover the portfolio's approved public work", () => {
+  assert.deepEqual(
+    curatedProjects.map((project) => project.slug),
+    ["me-aprovae", "taskdesk", "monsys", "acolhemente", "pagino"],
+  );
+  assert.equal(getCuratedProject("monsys")?.href, "https://github.com/thiagocanali/MonsYs");
+  assert.equal(getCuratedProject("pagino")?.stage, "Fundação técnica");
 });
 
 test("unknown project slugs are never synthesized", () => {

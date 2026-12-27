@@ -130,3 +130,17 @@ A decisão considera a documentação atual de Next.js 16, Tailwind CSS 4, shadc
 As três coleções usam `content_entries` com discriminador kind e políticas comuns (detalhes em DATABASE.md). Rotas de listagem e detalhe são Server Components dinâmicos. Não há cache público entre requisições: publicação, agendamento e retirada de conteúdo são reavaliados a cada leitura. React.cache deduplica somente no contexto da requisição. Somente as listagens leem resumos; detalhes leem o corpo.
 
 SDK Supabase 2.119.0 e server-only 0.0.1 adicionados para consulta pública no servidor. `@supabase/ssr` não é necessário enquanto não houver sessões. Runtime mínimo passa a Node.js 22; desenvolvimento/CI em Node.js 24. Nenhuma chave administrativa é usada na aplicação.
+
+## Estado operacional confirmado — 2026-12-23
+
+Este registro prevalece sobre a decisão histórica de stack acima quando houver divergência: Supabase ainda é o provedor usado pelo código da aplicação; Neon está provisionado como destino isolado, mas a troca do leitor não foi implementada.
+
+- O leitor em src/lib/content/queries.ts importa createPublicContentClient de src/lib/supabase/public.ts e consulta content_entries pela Data API Supabase.
+- O .env.example ainda documenta SUPABASE_URL e SUPABASE_PUBLISHABLE_KEY; sem elas, o leitor retorna estado unconfigured.
+- Neon possui schema editorial versionado em neon/migrations/0001_editorial.sql e 0002_strict_editorial_urls.sql, além da view published_content.
+- A role hub_editorial_reader hospedada foi criada sem LOGIN. Não existe credencial de runtime funcional nem leitor PostgreSQL na aplicação.
+- O workflow Quality valida o schema/roles em PostgreSQL 18 descartável; isso não é teste de conexão da aplicação ao Neon hospedado.
+- Não há autenticação editorial nem painel administrativo operacional.
+- A curadoria estática de projetos é fallback independente do banco e não representa conteúdo editorial publicado.
+
+Próxima etapa técnica: implementar e testar leitor Neon server-only e credencial de menor privilégio em Preview, preservando o leitor Supabase até comprovar paridade e rollback. Não remover Supabase nem alterar produção nesta etapa.
